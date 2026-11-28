@@ -1,0 +1,166 @@
+<mxfile host="app.diagrams.net" modified="2026-11-27T22:05:00.000Z" agent="Mozilla/5.0" version="24.0.0" type="device">
+  <diagram id="BPMN_InvestigaPB" name="BPMN - InvestigaPB">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TÍTULO -->
+        <mxCell id="title" value="&lt;b style=&quot;font-size:16px;color:#0F2537;&quot;&gt;Diagrama BPMN 2.0: Proceso de Gestión de Propuestas de Investigación (InvestigaPB)&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:11px;color:#475569;&quot;&gt;Institución Universitaria Pascual Bravo | Flujo: Propuesta (BORRADOR) → Aval (EN_AVAL) → Decisión del Comité (EN_EVALUACION → APROBADO | RECHAZADO)&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="250" y="15" width="1300" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- POOL 1: PROCESO INVESTIGAPB -->
+        <mxCell id="pool1" value="Gestión de Propuestas de Proyectos de Investigación — IU Pascual Bravo" style="swimlane;html=1;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=0;startSize=35;horizontalStack=0;fillColor=#0F2537;fontColor=#FFFFFF;strokeColor=#0F2537;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="75" width="1700" height="780" as="geometry" />
+        </mxCell>
+
+        <!-- LANE 1: INVESTIGADOR -->
+        <mxCell id="lane_inv" value="Investigador" style="swimlane;html=1;startSize=35;horizontal=0;fillColor=#EFF6FF;strokeColor=#93C5FD;fontColor=#1E3A8A;fontStyle=1;fontSize=12;" vertex="1" parent="pool1">
+          <mxGeometry x="35" y="0" width="1665" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="start_ev" value="Necesidad de&#xa;registrar&#xa;propuesta" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=2;fontSize=10;fontStyle=1;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="lane_inv">
+          <mxGeometry x="65" y="70" width="46" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="t_reg" value="[User Task]&#xa;Registrar propuesta de&#xa;investigación&#xa;(Estado: BORRADOR)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="lane_inv">
+          <mxGeometry x="165" y="55" width="185" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="t_corr" value="[User Task]&#xa;Ajustar y corregir&#xa;propuesta devuelta&#xa;(Estado: BORRADOR)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="lane_inv">
+          <mxGeometry x="390" y="15" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="t_env" value="[User Task]&#xa;Enviar propuesta para&#xa;aval del director" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="lane_inv">
+          <mxGeometry x="390" y="108" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="do_prop" value="Propuesta de&#xa;Investigación&#xa;[BORRADOR →&#xa;EN_AVAL →&#xa;EN_EVALUACION →&#xa;APROBADO / RECHAZADO]" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#FEF9C3;strokeColor=#CA8A04;fontSize=9.5;fontStyle=1;" vertex="1" parent="lane_inv">
+          <mxGeometry x="1420" y="40" width="210" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- LANE 2: DIRECTOR DE GRUPO -->
+        <mxCell id="lane_dir" value="Director de Grupo" style="swimlane;html=1;startSize=35;horizontal=0;fillColor=#F0FDF4;strokeColor=#86EFAC;fontColor=#14532D;fontStyle=1;fontSize=12;" vertex="1" parent="pool1">
+          <mxGeometry x="35" y="195" width="1665" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rev_dir" value="[User Task]&#xa;Revisar propuesta&#xa;y decidir aval" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#15803D;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="lane_dir">
+          <mxGeometry x="615" y="55" width="175" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_aval" value="X" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontSize=18;fontStyle=1;" vertex="1" parent="lane_dir">
+          <mxGeometry x="845" y="65" width="56" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_gw_aval" value="¿Propuesta&#xa;avalada?" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;fontSize=10.5;fontColor=#92400E;" vertex="1" parent="lane_dir">
+          <mxGeometry x="825" y="25" width="96" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- LANE 3: COMITÉ DE INVESTIGACIÓN -->
+        <mxCell id="lane_com" value="Comité de Investigación" style="swimlane;html=1;startSize=35;horizontal=0;fillColor=#FAF5FF;strokeColor=#D8B4FE;fontColor=#581C87;fontStyle=1;fontSize=12;" vertex="1" parent="pool1">
+          <mxGeometry x="35" y="380" width="1665" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="t_eval_com" value="[User Task]&#xa;Evaluar propuesta&#xa;avalada en comité" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7E22CE;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="lane_com">
+          <mxGeometry x="960" y="55" width="180" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_com" value="X" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontSize=18;fontStyle=1;" vertex="1" parent="lane_com">
+          <mxGeometry x="1195" y="65" width="56" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_gw_com" value="¿Decisión del&#xa;comité?" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;fontSize=10.5;fontColor=#92400E;" vertex="1" parent="lane_com">
+          <mxGeometry x="1175" y="25" width="96" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- LANE 4: SISTEMA WEB INVESTIGAPB -->
+        <mxCell id="lane_sys" value="InvestigaPB (Sistema Web)" style="swimlane;html=1;startSize=35;horizontal=0;fillColor=#FFFBEB;strokeColor=#FCD34D;fontColor=#78350F;fontStyle=1;fontSize=12;" vertex="1" parent="pool1">
+          <mxGeometry x="35" y="565" width="1665" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="t_st_aval" value="[Service Task]&#xa;Actualizar estado a EN_AVAL&#xa;y notificar al Director" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B45309;strokeWidth=2;fontSize=10.5;fontStyle=1;" vertex="1" parent="lane_sys">
+          <mxGeometry x="390" y="65" width="190" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="t_st_dev" value="[Service Task]&#xa;Devolver a BORRADOR y&#xa;notificar devolución al Investigador" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B45309;strokeWidth=2;fontSize=10.5;fontStyle=1;" vertex="1" parent="lane_sys">
+          <mxGeometry x="665" y="15" width="205" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="t_st_eval" value="[Service Task]&#xa;Actualizar a EN_EVALUACION&#xa;y notificar al Comité e Investigador" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B45309;strokeWidth=2;fontSize=10.5;fontStyle=1;" vertex="1" parent="lane_sys">
+          <mxGeometry x="895" y="115" width="215" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="t_st_apr" value="[Service Task]&#xa;Actualizar a APROBADO&#xa;y notificar decisión" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#15803D;strokeWidth=2;fontSize=10.5;fontStyle=1;" vertex="1" parent="lane_sys">
+          <mxGeometry x="1285" y="20" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="t_st_rec" value="[Service Task]&#xa;Actualizar a RECHAZADO&#xa;y notificar decisión" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B91C1C;strokeWidth=2;fontSize=10.5;fontStyle=1;" vertex="1" parent="lane_sys">
+          <mxGeometry x="1285" y="120" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="end_apr" value="Propuesta&#xa;Aprobada" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=4;fontSize=10;fontStyle=1;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="lane_sys">
+          <mxGeometry x="1555" y="33" width="46" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="end_rec" value="Propuesta&#xa;Rechazada" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=4;fontSize=10;fontStyle=1;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="lane_sys">
+          <mxGeometry x="1555" y="133" width="46" height="46" as="geometry" />
+        </mxCell>
+
+        <!-- POOL 2: CORREO INSTITUCIONAL (PARTICIPANTE EXTERNO) -->
+        <mxCell id="pool_correo" value="Correo Institucional (Servicio Externo de Notificaciones — IU Pascual Bravo)" style="swimlane;html=1;startSize=35;horizontal=0;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="905" width="1700" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="correo_box" value="Despacho de notificaciones por correo institucional ante cada cambio de estado relevante (EN_AVAL, BORRADOR devuelto, EN_EVALUACION, APROBADO, RECHAZADO)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;fontSize=11;fontStyle=1;" vertex="1" parent="pool_correo">
+          <mxGeometry x="350" y="28" width="1180" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- FLUJOS DE SECUENCIA -->
+        <mxCell id="sf1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E293B;strokeWidth=2;" edge="1" parent="pool1" source="start_ev" target="t_reg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E293B;strokeWidth=2;" edge="1" parent="pool1" source="t_reg" target="t_env">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E293B;strokeWidth=2;" edge="1" parent="pool1" source="t_corr" target="t_env">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E293B;strokeWidth=2;" edge="1" parent="pool1" source="t_env" target="t_st_aval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E293B;strokeWidth=2;" edge="1" parent="pool1" source="t_st_aval" target="t_rev_dir">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E293B;strokeWidth=2;" edge="1" parent="pool1" source="t_rev_dir" target="gw_aval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf7" value="No (Devuelta sin aval)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B45309;strokeWidth=2;fontStyle=1;" edge="1" parent="pool1" source="gw_aval" target="t_st_dev">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B45309;strokeWidth=2;" edge="1" parent="pool1" source="t_st_dev" target="t_corr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf9" value="Sí (Avalada)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#15803D;strokeWidth=2;fontStyle=1;" edge="1" parent="pool1" source="gw_aval" target="t_st_eval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E293B;strokeWidth=2;" edge="1" parent="pool1" source="t_st_eval" target="t_eval_com">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E293B;strokeWidth=2;" edge="1" parent="pool1" source="t_eval_com" target="gw_com">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf12" value="Aprobar" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#15803D;strokeWidth=2;fontStyle=1;" edge="1" parent="pool1" source="gw_com" target="t_st_apr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf13" value="Rechazar" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B91C1C;strokeWidth=2;fontStyle=1;" edge="1" parent="pool1" source="gw_com" target="t_st_rec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#15803D;strokeWidth=2;" edge="1" parent="pool1" source="t_st_apr" target="end_apr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B91C1C;strokeWidth=2;" edge="1" parent="pool1" source="t_st_rec" target="end_rec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- FLUJOS DE MENSAJE (MESSAGE FLOWS) -->
+        <mxCell id="mf1" value="Notificación&#xa;EN_AVAL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#475569;strokeWidth=1.8;fontStyle=1;fontSize=9.5;" edge="1" parent="1" source="t_st_aval" target="correo_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mf2" value="Notificación&#xa;Devolución" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#475569;strokeWidth=1.8;fontStyle=1;fontSize=9.5;" edge="1" parent="1" source="t_st_dev" target="correo_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mf3" value="Notificación&#xa;EN_EVALUACION" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#475569;strokeWidth=1.8;fontStyle=1;fontSize=9.5;" edge="1" parent="1" source="t_st_eval" target="correo_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mf4" value="Notificación&#xa;APROBADO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#475569;strokeWidth=1.8;fontStyle=1;fontSize=9.5;" edge="1" parent="1" source="t_st_apr" target="correo_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mf5" value="Notificación&#xa;RECHAZADO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#475569;strokeWidth=1.8;fontStyle=1;fontSize=9.5;" edge="1" parent="1" source="t_st_rec" target="correo_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

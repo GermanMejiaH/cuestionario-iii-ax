@@ -1,0 +1,96 @@
+<mxfile host="app.diagrams.net" modified="2026-11-27T22:05:00.000Z" agent="Mozilla/5.0" version="24.0.0" type="device">
+  <diagram id="UML_InvestigaPB" name="UML Componentes - InvestigaPB">
+    <mxGraphModel dx="1500" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TÍTULO -->
+        <mxCell id="title" value="&lt;b style=&quot;font-size:16px;color:#0F2537;&quot;&gt;Diagrama de Componentes UML 2.5: Sistema Web InvestigaPB&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:11px;color:#475569;&quot;&gt;Institución Universitaria Pascual Bravo | Arquitectura de Componentes: Aplicación Web, API de Gestión, Base de Datos Relacional y Correo Institucional&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="200" y="15" width="1200" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- SUBSISTEMA INVESTIGAPB -->
+        <mxCell id="subsystem" value="&amp;lt;&amp;lt;subsystem&amp;gt;&amp;gt;&#xa;Sistema InvestigaPB (Servidor de la Universidad)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=2;dashed=1;verticalAlign=top;align=left;spacingLeft=15;spacingTop=10;fontStyle=1;fontSize=12;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="1100" height="820" as="geometry" />
+        </mxCell>
+
+        <!-- COMPONENTE 1: APLICACIÓN WEB -->
+        <mxCell id="comp_web" value="&amp;lt;&amp;lt;component&amp;gt;&amp;gt;&#xa;Aplicación Web InvestigaPB (Portal Web)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2;verticalAlign=top;align=center;spacingTop=8;fontStyle=1;fontSize=12;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="100" y="140" width="980" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="w_mod1" value="&amp;lt;&amp;lt;component&amp;gt;&amp;gt;&#xa;Vista Investigador&#xa;(Registro y envío de propuesta)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B82F6;strokeWidth=1.5;fontSize=10.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="135" y="195" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="w_mod2" value="&amp;lt;&amp;lt;component&amp;gt;&amp;gt;&#xa;Vista Director de Grupo&#xa;(Revisión, aval o devolución)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B82F6;strokeWidth=1.5;fontSize=10.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="455" y="195" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="w_mod3" value="&amp;lt;&amp;lt;component&amp;gt;&amp;gt;&#xa;Vista Comité de Investigación&#xa;(Evaluación: aprobar o rechazar)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B82F6;strokeWidth=1.5;fontSize=10.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="775" y="195" width="270" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- INTERFAZ REST ENTRE WEB Y API -->
+        <mxCell id="iface_rest" value="IGestionPropuestasREST&#xa;(HTTPS / JSON)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;fontSize=10;fontStyle=1;verticalLabelPosition=right;verticalAlign=middle;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="572" y="340" width="36" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- COMPONENTE 2: API INVESTIGAPB -->
+        <mxCell id="comp_api" value="&amp;lt;&amp;lt;component&amp;gt;&amp;gt;&#xa;API InvestigaPB (Backend de Negocio)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=2;verticalAlign=top;align=center;spacingTop=8;fontStyle=1;fontSize=12;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="100" y="425" width="980" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="a_mod1" value="&amp;lt;&amp;lt;component&amp;gt;&amp;gt;&#xa;ControladorPropuestas&#xa;(Endpoints de registro, aval y comité)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;strokeWidth=1.5;fontSize=10.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="130" y="485" width="215" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="a_mod2" value="&amp;lt;&amp;lt;component&amp;gt;&amp;gt;&#xa;GestorFlujoEstados&#xa;Reglas: Sin aval no pasa al comité.&#xa;BORRADOR → EN_AVAL →&#xa;EN_EVALUACION →&#xa;APROBADO | RECHAZADO" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;strokeWidth=1.5;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="375" y="485" width="245" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="a_mod3" value="&amp;lt;&amp;lt;component&amp;gt;&amp;gt;&#xa;RepositorioPropuestas&#xa;(Acceso a datos relacionales)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;strokeWidth=1.5;fontSize=10.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="485" width="190" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="a_mod4" value="&amp;lt;&amp;lt;component&amp;gt;&amp;gt;&#xa;ClienteNotificacionCorreo&#xa;(Disparo de alertas por estado)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;strokeWidth=1.5;fontSize=10.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="865" y="485" width="190" height="135" as="geometry" />
+        </mxCell>
+
+        <!-- INTERFAZ SQL ENTRE API Y BD -->
+        <mxCell id="iface_sql" value="IPersistenciaSQL&#xa;(JDBC / SQL)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=2;fontSize=10;fontStyle=1;verticalLabelPosition=right;verticalAlign=middle;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="572" y="695" width="36" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- COMPONENTE 3: BASE DE DATOS RELACIONAL -->
+        <mxCell id="comp_db" value="&amp;lt;&amp;lt;component, database&amp;gt;&amp;gt;&#xa;Base de Datos Relacional InvestigaPB&#xa;[Tablas: Propuestas, Avales, EvaluacionesComite, HistorialEstados, Usuarios]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#B45309;strokeWidth=2;fontStyle=1;fontSize=11.5;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="210" y="770" width="760" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- INTERFAZ CORREO EXTERNO -->
+        <mxCell id="iface_mail" value="INotificacionCorreo&#xa;(SMTP / REST API)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontSize=10;fontStyle=1;verticalLabelPosition=top;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="535" width="36" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- COMPONENTE 4: CORREO INSTITUCIONAL (EXTERNO) -->
+        <mxCell id="comp_mail" value="&amp;lt;&amp;lt;component, external&amp;gt;&amp;gt;&#xa;Correo Institucional&#xa;(Servicio Externo de Notificaciones&#xa;IU Pascual Bravo)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#7E22CE;strokeWidth=2;fontStyle=1;fontSize=11.5;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="475" width="240" height="155" as="geometry" />
+        </mxCell>
+
+        <!-- CONEXIONES -->
+        <mxCell id="c1" value="Requires" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=2;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="comp_web" target="iface_rest">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="Provides" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#15803D;strokeWidth=2;endArrow=none;" edge="1" parent="1" source="comp_api" target="iface_rest">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Requires" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#15803D;strokeWidth=2;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="comp_api" target="iface_sql">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Provides" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B45309;strokeWidth=2;endArrow=none;" edge="1" parent="1" source="comp_db" target="iface_sql">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="Requires" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#15803D;strokeWidth=2;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="a_mod4" target="iface_mail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="Provides" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7E22CE;strokeWidth=2;endArrow=none;" edge="1" parent="1" source="comp_mail" target="iface_mail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

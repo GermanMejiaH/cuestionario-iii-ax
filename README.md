@@ -4,7 +4,7 @@
 
 **Curso:** Arquitectura de Software · 2026-II  
 **Institución:** Institución Universitaria Pascual Bravo  
-**Modalidad:** Grupal (un fork por equipo)  
+**Modalidad:** Grupal (yo solito)  
 **Ponderación:** Punto 1 = **70%** · Punto 2 = **30%**
 
 ---
@@ -13,10 +13,7 @@
 
 | # | Nombres | Apellidos |
 |---|---------|-----------|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
+| 1 | Germán Andrés | Mejía Hernández |
 
 ---
 
